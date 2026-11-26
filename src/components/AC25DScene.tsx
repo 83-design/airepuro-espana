@@ -4,8 +4,9 @@ import {
   motion,
   useMotionValue,
   useSpring,
+  useTransform,
 } from 'framer-motion';
-import { MousePointerClick, Rotate3D, Sparkles } from 'lucide-react';
+import { MousePointerClick } from 'lucide-react';
 import { AC_PARTS, Language, PartId, TRANSLATIONS } from '../data/content';
 
 interface AC25DSceneProps {
@@ -17,15 +18,13 @@ interface AC25DSceneProps {
   lang: Language;
 }
 
-type AnglePreset = 'front' | 'left' | 'right' | 'top' | 'auto';
-
 interface LayerConfig {
   id: PartId;
   rowIndex: number; // 0..4 left-to-right in row
   dirtyImg: string;
   cleanImg?: string;
   zIndex: number;
-  baseZ: number; // subtle depth stagger
+  baseZ: number;
   hotspotPos: { top: string; left: string };
 }
 
@@ -38,7 +37,7 @@ const LAYERS: LayerConfig[] = [
     rowIndex: 4,
     dirtyImg: `${IMG_BASE}drain.png`,
     zIndex: 10,
-    baseZ: -40,
+    baseZ: -20,
     hotspotPos: { top: '76%', left: '50%' },
   },
   {
@@ -47,7 +46,7 @@ const LAYERS: LayerConfig[] = [
     dirtyImg: `${IMG_BASE}turbine-dirty.png`,
     cleanImg: `${IMG_BASE}turbine-clean.png`,
     zIndex: 20,
-    baseZ: -20,
+    baseZ: -10,
     hotspotPos: { top: '55%', left: '50%' },
   },
   {
@@ -65,7 +64,7 @@ const LAYERS: LayerConfig[] = [
     dirtyImg: `${IMG_BASE}filter-dirty.png`,
     cleanImg: `${IMG_BASE}filter-clean.png`,
     zIndex: 40,
-    baseZ: 20,
+    baseZ: 10,
     hotspotPos: { top: '42%', left: '50%' },
   },
   {
@@ -73,17 +72,10 @@ const LAYERS: LayerConfig[] = [
     rowIndex: 0,
     dirtyImg: `${IMG_BASE}casing.png`,
     zIndex: 50,
-    baseZ: 40,
+    baseZ: 20,
     hotspotPos: { top: '36%', left: '50%' },
   },
 ];
-
-const ANGLE_VALUES: Record<Exclude<AnglePreset, 'auto'>, { rx: number; ry: number }> = {
-  front: { rx: 0, ry: 0 },
-  left: { rx: 6, ry: -38 },
-  right: { rx: 6, ry: 38 },
-  top: { rx: -28, ry: 0 },
-};
 
 /**
  * Floating procedural dust/mold spores (dirty) & fresh ice-blue air stream (clean).
@@ -97,20 +89,20 @@ function ProceduralAirEffects({
 }) {
   const spores = useMemo(
     () =>
-      Array.from({ length: 24 }, (_, i) => ({
+      Array.from({ length: 18 }, (_, i) => ({
         id: i,
-        left: `${8 + ((i * 37) % 84)}%`,
+        left: `${10 + ((i * 37) % 80)}%`,
         top: `${18 + ((i * 29) % 64)}%`,
-        size: 3 + (i % 4) * 1.5,
-        duration: 3.2 + (i % 5) * 0.7,
-        delay: (i % 6) * 0.35,
+        size: 3 + (i % 3) * 1.5,
+        duration: 3.4 + (i % 4) * 0.7,
+        delay: (i % 5) * 0.35,
       })),
     []
   );
 
   const freshStreams = useMemo(
     () =>
-      Array.from({ length: 14 }, (_, i) => ({
+      Array.from({ length: 12 }, (_, i) => ({
         id: i,
         left: `${12 + ((i * 19) % 76)}%`,
         delay: i * 0.16,
@@ -128,9 +120,9 @@ function ProceduralAirEffects({
         className="absolute inset-0"
       >
         <motion.div
-          animate={{ opacity: [0.16, 0.3, 0.16], y: [0, 8, 0] }}
+          animate={{ opacity: [0.15, 0.28, 0.15], y: [0, 6, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-x-12 bottom-10 h-20 rounded-full bg-gradient-to-t from-stone-400/20 via-amber-900/10 to-transparent blur-2xl"
+          className="absolute inset-x-10 bottom-8 h-16 rounded-full bg-gradient-to-t from-stone-400/20 via-amber-900/10 to-transparent blur-2xl"
         />
 
         {spores.map((s) => (
@@ -143,9 +135,9 @@ function ProceduralAirEffects({
               height: s.size,
             }}
             animate={{
-              y: [0, -16, 4, -10, 0],
-              x: [0, 10, -8, 6, 0],
-              opacity: [0.25, 0.75, 0.4, 0.8, 0.25],
+              y: [0, -12, 3, -8, 0],
+              x: [0, 8, -6, 4, 0],
+              opacity: [0.25, 0.7, 0.35, 0.75, 0.25],
             }}
             transition={{
               duration: s.duration,
@@ -181,9 +173,9 @@ function ProceduralAirEffects({
                 style={{ left: stream.left, top: '52%' }}
                 initial={{ y: -10, opacity: 0, scaleY: 0.6 }}
                 animate={{
-                  y: [0, 140],
+                  y: [0, 110],
                   opacity: [0, 0.75, 0],
-                  scaleY: [0.7, 1.3, 0.8],
+                  scaleY: [0.7, 1.25, 0.8],
                 }}
                 transition={{
                   duration: stream.duration,
@@ -191,7 +183,7 @@ function ProceduralAirEffects({
                   repeat: Infinity,
                   ease: 'easeOut',
                 }}
-                className="absolute h-14 w-1 rounded-full bg-gradient-to-b from-sky-400/80 via-cyan-300/60 to-transparent blur-[1px]"
+                className="absolute h-12 w-1 rounded-full bg-gradient-to-b from-sky-400/80 via-cyan-300/60 to-transparent blur-[1px]"
               />
             ))}
           </motion.div>
@@ -245,7 +237,7 @@ function DrainContaminationOverlay({ visible }: { visible: boolean }) {
           key={drop}
           style={{ left: drop === 0 ? '72%' : '76%', top: '76%' }}
           animate={{
-            y: [0, 22],
+            y: [0, 18],
             opacity: [0, 0.9, 0],
             scale: [0.7, 1, 0.8],
           }}
@@ -255,7 +247,7 @@ function DrainContaminationOverlay({ visible }: { visible: boolean }) {
             repeat: Infinity,
             ease: 'easeIn',
           }}
-          className="absolute h-2.5 w-1.5 rounded-full bg-gradient-to-b from-lime-700/80 to-sky-500/90 shadow-sm"
+          className="absolute h-2 w-1.5 rounded-full bg-gradient-to-b from-lime-700/80 to-sky-500/90 shadow-sm"
         />
       ))}
     </motion.div>
@@ -271,83 +263,49 @@ export function AC25DScene({
   lang,
 }: AC25DSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(960);
+  const [containerWidth, setContainerWidth] = useState(380);
   const [draggingId, setDraggingId] = useState<PartId | null>(null);
-  const [activeAngle, setActiveAngle] = useState<AnglePreset>('front');
-  const [isOrbitingBg, setIsOrbitingBg] = useState(false);
-  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
 
   const t = TRANSLATIONS[lang].hero;
   const isExploded = explodeProgress > 0.2;
 
-  // Measure container width so all 5 layers fit cleanly in a single horizontal row
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const updateSize = () => setContainerWidth(el.clientWidth || 960);
+    const updateSize = () => setContainerWidth(el.clientWidth || 380);
     updateSize();
     const ro = new ResizeObserver(updateSize);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  // 3D Stage Orbit Angles (supports drag-to-orbit from all angles + presets + auto-orbit)
-  const rawRx = useMotionValue(0);
-  const rawRy = useMotionValue(0);
-  const stageRx = useSpring(rawRx, { stiffness: 120, damping: 20 });
-  const stageRy = useSpring(rawRy, { stiffness: 120, damping: 20 });
+  // Very subtle micro-tilt on pointer/touch move (just ±3.5° so it barely moves)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const tiltY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-3.5, 3.5]), {
+    stiffness: 140,
+    damping: 24,
+  });
+  const tiltX = useSpring(useTransform(mouseY, [-0.5, 0.5], [2.5, -2.5]), {
+    stiffness: 140,
+    damping: 24,
+  });
 
-  // Apply angle preset
-  useEffect(() => {
-    if (activeAngle === 'auto') return;
-    const target = ANGLE_VALUES[activeAngle];
-    rawRx.set(target.rx);
-    rawRy.set(target.ry);
-  }, [activeAngle, rawRx, rawRy]);
-
-  // Smooth auto-orbit animation across all angles when 'auto' is active
-  useEffect(() => {
-    if (activeAngle !== 'auto') return;
-    let rafId = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      rawRy.set(Math.sin(elapsed * 0.9) * 42);
-      rawRx.set(Math.cos(elapsed * 0.6) * 14);
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [activeAngle, rawRx, rawRy]);
-
-  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Only start background orbit if not dragging an individual layer or clicking a button
-    if ((e.target as HTMLElement).closest('button')) return;
-    setIsOrbitingBg(true);
-    lastPointerRef.current = { x: e.clientX, y: e.clientY };
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (isOrbitingBg && lastPointerRef.current) {
-      const dx = e.clientX - lastPointerRef.current.x;
-      const dy = e.clientY - lastPointerRef.current.y;
-      lastPointerRef.current = { x: e.clientX, y: e.clientY };
-      setActiveAngle('front'); // exit auto if user grabs
-      const nextRy = Math.max(-70, Math.min(70, rawRy.get() + dx * 0.35));
-      const nextRx = Math.max(-32, Math.min(32, rawRx.get() - dy * 0.25));
-      rawRy.set(nextRy);
-      rawRx.set(nextRx);
-    }
-  };
-
-  const handleStagePointerUp = () => {
-    setIsOrbitingBg(false);
-    lastPointerRef.current = null;
+  const handlePointerLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
   // Compute responsive horizontal row layout geometry
-  const baseWidth = Math.min(containerWidth * 0.78, 480);
-  const rowItemWidth = (containerWidth * 0.92) / 5.3;
+  const baseWidth = Math.min(containerWidth * 0.84, 460);
+  const rowItemWidth = (containerWidth * 0.94) / 5.25;
   const explodedScale = Math.min(0.46, rowItemWidth / baseWidth);
   const currentScale = 1 - (1 - explodedScale) * explodeProgress;
   const stepX = (containerWidth * 0.92) / 5;
@@ -355,38 +313,36 @@ export function AC25DScene({
   return (
     <div
       ref={containerRef}
-      onPointerDown={handleStagePointerDown}
-      onPointerMove={handleStagePointerMove}
-      onPointerUp={handleStagePointerUp}
-      onPointerLeave={handleStagePointerUp}
-      className={`relative h-[390px] sm:h-[470px] lg:h-[540px] w-full rounded-3xl border border-slate-200/80 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12)] overflow-hidden select-none touch-pan-y ${
-        isOrbitingBg ? 'cursor-grabbing' : 'cursor-grab'
-      }`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative h-[300px] sm:h-[430px] lg:h-[500px] w-full rounded-3xl border border-slate-200/80 shadow-[0_16px_50px_-18px_rgba(15,23,42,0.12)] overflow-hidden select-none touch-pan-y"
       style={{
         background:
           'radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 72%, #f1f5f9 100%)',
-        perspective: '1500px',
+        perspective: '1400px',
       }}
     >
       {/* Procedural Dust / Spores OR Fresh Air Stream */}
       <ProceduralAirEffects isClean={isClean} explodeProgress={explodeProgress} />
 
-      {/* 3D Orbiting Stage */}
+      {/* Subtle micro-tilting 2.5D Stage */}
       <motion.div
         style={{
-          rotateX: stageRx,
-          rotateY: stageRy,
+          rotateX: tiltX,
+          rotateY: tiltY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative flex h-full w-full items-center justify-center pb-8"
+        animate={{ y: [0, -3, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative flex h-full w-full items-center justify-center"
       >
         {/* Soft realistic floor shadow */}
         <motion.div
           animate={{
-            scaleX: 0.9 + explodeProgress * 0.9,
-            opacity: 0.22 - explodeProgress * 0.08,
+            scaleX: 0.9 + explodeProgress * 0.85,
+            opacity: 0.2 - explodeProgress * 0.06,
           }}
-          className="pointer-events-none absolute bottom-14 h-9 w-[55%] max-w-md rounded-full bg-slate-900 blur-2xl"
+          className="pointer-events-none absolute bottom-10 h-8 w-[55%] max-w-md rounded-full bg-slate-900 blur-2xl"
         />
 
         {/* 5 Layers: Stacked when 0%, cleanly lined up IN A ROW when 100% */}
@@ -407,11 +363,10 @@ export function AC25DScene({
               ? 1
               : Math.min(1, Math.max(0, explodeProgress * 2.4));
 
-            // Horizontal row offset: index 0..4 centered at index 2
             const targetX = (layer.rowIndex - 2) * stepX * explodeProgress;
             const targetZ =
               layer.baseZ * (1 - explodeProgress * 0.5) +
-              (isSelected ? 45 : 0);
+              (isSelected ? 35 : 0);
 
             return (
               <motion.div
@@ -427,12 +382,12 @@ export function AC25DScene({
                 onDragEnd={() => setDraggingId(null)}
                 whileHover={
                   isExploded
-                    ? { scale: currentScale * 1.08, transition: { duration: 0.18 } }
+                    ? { scale: currentScale * 1.07, transition: { duration: 0.18 } }
                     : { scale: 1.015 }
                 }
                 animate={{
                   x: targetX,
-                  y: isSelected && isExploded ? -14 : 0,
+                  y: isSelected && isExploded ? -10 : 0,
                   z: targetZ,
                   scale: currentScale,
                   opacity: layerOpacity,
@@ -465,7 +420,7 @@ export function AC25DScene({
                       src={layer.cleanImg}
                       alt={AC_PARTS[layer.id].name[lang]}
                       draggable={false}
-                      className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] transition-all duration-500"
+                      className="h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(15,23,42,0.14)] transition-all duration-500"
                     />
                   )}
 
@@ -479,7 +434,7 @@ export function AC25DScene({
                     transition={{ duration: 0.75, ease: 'easeInOut' }}
                     className={`${
                       layer.cleanImg ? 'absolute inset-0' : ''
-                    } h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)]`}
+                    } h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(15,23,42,0.14)]`}
                   />
 
                   {isDrain && (
@@ -505,7 +460,7 @@ export function AC25DScene({
                       aria-label={AC_PARTS[layer.id].name[lang]}
                       className="group absolute -translate-x-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1"
                     >
-                      <span className="relative flex h-8 w-8 items-center justify-center">
+                      <span className="relative flex h-9 w-9 items-center justify-center">
                         <span
                           className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${
                             isClean ? 'bg-sky-400' : 'bg-red-500'
@@ -525,10 +480,10 @@ export function AC25DScene({
                 {isExploded && (
                   <div
                     style={{ transform: `scale(${1 / Math.max(currentScale, 0.2)})` }}
-                    className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap"
+                    className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap"
                   >
                     <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-bold shadow-sm border ${
+                      className={`inline-block rounded-full px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[11px] font-bold shadow-sm border ${
                         isSelected
                           ? 'bg-slate-900 text-white border-sky-400'
                           : 'bg-white/95 text-slate-700 border-slate-200'
@@ -552,7 +507,7 @@ export function AC25DScene({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               onClick={onToggleExplode}
-              className="absolute bottom-14 z-50 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md hover:border-sky-300 hover:text-sky-600 transition-colors"
+              className="absolute bottom-5 z-50 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-xs font-bold text-slate-800 shadow-lg backdrop-blur-md hover:border-sky-300 hover:text-sky-600 transition-colors"
             >
               <MousePointerClick className="h-4 w-4 text-sky-500 animate-bounce" />
               <span>{t.clickToOpenHint}</span>
@@ -560,42 +515,6 @@ export function AC25DScene({
           )}
         </AnimatePresence>
       </motion.div>
-
-      {/* Bottom Camera Angle Controls Bar (Обзор со всех ракурсов) */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/90 p-1 shadow-md backdrop-blur-md max-w-[95%] overflow-x-auto">
-        <Rotate3D className="ml-2 mr-1 h-3.5 w-3.5 shrink-0 text-sky-500" />
-        {(
-          [
-            ['front', t.angles.front],
-            ['left', t.angles.left],
-            ['right', t.angles.right],
-            ['top', t.angles.top],
-            ['auto', t.angles.auto],
-          ] as [AnglePreset, string][]
-        ).map(([key, label]) => {
-          const active = activeAngle === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveAngle(key);
-              }}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition-all ${
-                active
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              {key === 'auto' && (
-                <Sparkles className="mr-1 inline h-3 w-3 text-sky-400" />
-              )}
-              {label}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }

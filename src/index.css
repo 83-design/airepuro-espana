@@ -6,6 +6,17 @@
   html {
     scroll-behavior: smooth;
   }
+  section {
+    scroll-margin-top: 96px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom subtle range slider for 3D Exploded View */

@@ -30,7 +30,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar lang={lang} onChangeLang={setLang} />
-      <main className="flex-1">
+      <main className="flex-1 pt-[86px] md:pt-[60px]">
         <HeroSection
           lang={lang}
           selectedSymptoms={selectedSymptoms}
