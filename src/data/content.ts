@@ -359,6 +359,13 @@ export const TRANSLATIONS: Record<
       cardSelectBtn: string;
       cardSelectedBtn: string;
       closeCard: string;
+      angles: {
+        front: string;
+        left: string;
+        right: string;
+        top: string;
+        auto: string;
+      };
     };
     calculator: {
       badge: string;
@@ -438,6 +445,13 @@ export const TRANSLATIONS: Record<
       cardSelectBtn: 'Tengo este problema',
       cardSelectedBtn: 'Añadido al presupuesto',
       closeCard: 'Cerrar',
+      angles: {
+        front: 'Frontal',
+        left: 'Izquierda',
+        right: 'Derecha',
+        top: 'Arriba',
+        auto: 'Auto 360°',
+      },
     },
     calculator: {
       badge: 'Presupuesto instantáneo',
@@ -564,6 +578,13 @@ export const TRANSLATIONS: Record<
       cardSelectBtn: 'I have this issue',
       cardSelectedBtn: 'Added to quote',
       closeCard: 'Close',
+      angles: {
+        front: 'Front',
+        left: 'Left',
+        right: 'Right',
+        top: 'Top',
+        auto: 'Auto 360°',
+      },
     },
     calculator: {
       badge: 'Instant Quote',
@@ -690,6 +711,13 @@ export const TRANSLATIONS: Record<
       cardSelectBtn: 'Выбрать эту проблему',
       cardSelectedBtn: 'Добавлено в заявку',
       closeCard: 'Закрыть',
+      angles: {
+        front: 'Спереди',
+        left: 'Слева',
+        right: 'Справа',
+        top: 'Сверху',
+        auto: 'Авто-обзор',
+      },
     },
     calculator: {
       badge: 'Конструктор заявки',
