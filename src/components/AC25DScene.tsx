@@ -30,10 +30,12 @@ interface LayerConfig {
   hotspotPos: { top: string; left: string };
 }
 
+const IMG_BASE = `${import.meta.env.BASE_URL}images/`;
+
 const LAYERS: LayerConfig[] = [
   {
     id: 'drain',
-    dirtyImg: 'https://i.postimg.cc/kMZWd1LP/IMG-0994.jpg',
+    dirtyImg: `${IMG_BASE}drain.png`,
     zIndex: 10,
     explodeX: 110,
     explodeY: 46,
@@ -42,8 +44,8 @@ const LAYERS: LayerConfig[] = [
   },
   {
     id: 'turbine',
-    dirtyImg: 'https://i.postimg.cc/tg5hQXGh/IMG-0992.jpg',
-    cleanImg: 'https://i.postimg.cc/J0yJkZDB/IMG-0993.jpg',
+    dirtyImg: `${IMG_BASE}turbine-dirty.png`,
+    cleanImg: `${IMG_BASE}turbine-clean.png`,
     zIndex: 20,
     explodeX: 55,
     explodeY: 24,
@@ -52,8 +54,8 @@ const LAYERS: LayerConfig[] = [
   },
   {
     id: 'evaporator',
-    dirtyImg: 'https://i.postimg.cc/3rbFxJ4V/IMG-0990.jpg',
-    cleanImg: 'https://i.postimg.cc/9F6Py8Bt/IMG-0991.jpg',
+    dirtyImg: `${IMG_BASE}evaporator-dirty.png`,
+    cleanImg: `${IMG_BASE}evaporator-clean.png`,
     zIndex: 30,
     explodeX: 0,
     explodeY: 0,
@@ -62,8 +64,8 @@ const LAYERS: LayerConfig[] = [
   },
   {
     id: 'filters',
-    dirtyImg: 'https://i.postimg.cc/PxSzZd6G/IMG-0988.jpg',
-    cleanImg: 'https://i.postimg.cc/3N6XSn5S/IMG-0989.jpg',
+    dirtyImg: `${IMG_BASE}filter-dirty.png`,
+    cleanImg: `${IMG_BASE}filter-clean.png`,
     zIndex: 40,
     explodeX: -58,
     explodeY: -22,
@@ -72,7 +74,7 @@ const LAYERS: LayerConfig[] = [
   },
   {
     id: 'casing',
-    dirtyImg: 'https://i.postimg.cc/pTRqzGRZ/IMG-0987.jpg',
+    dirtyImg: `${IMG_BASE}casing.png`,
     zIndex: 50,
     explodeX: -115,
     explodeY: -44,
@@ -410,7 +412,7 @@ export function AC25DScene({
                       src={layer.cleanImg}
                       alt={AC_PARTS[layer.id].name[lang]}
                       draggable={false}
-                      className="h-full w-full object-contain mix-blend-multiply drop-shadow-md transition-all duration-500"
+                      className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] transition-all duration-500"
                     />
                   )}
 
@@ -425,7 +427,7 @@ export function AC25DScene({
                     transition={{ duration: 0.75, ease: 'easeInOut' }}
                     className={`${
                       layer.cleanImg ? 'absolute inset-0' : ''
-                    } h-full w-full object-contain mix-blend-multiply drop-shadow-md`}
+                    } h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)]`}
                   />
 
                   {/* Extra Procedural Slime / Mold / Droplets on Drain Pan */}
