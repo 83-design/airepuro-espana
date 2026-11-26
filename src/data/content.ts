@@ -349,6 +349,7 @@ export const TRANSLATIONS: Record<
       ctaDirty: string;
       sliderLabel: string;
       orbitHint: string;
+      clickToOpenHint: string;
       statusDirty: string;
       statusClean: string;
       partsPrompt: string;
@@ -421,12 +422,13 @@ export const TRANSLATIONS: Record<
       titleAccent: 'tu aire acondicionado?',
       subtitle:
         'Explora el interior de un split en 360°. Gira el modelo, sepáralo por piezas y descubre dónde se esconden el moho negro y las bacterias.',
-      ctaInspect: 'Ver por dentro',
-      ctaAssemble: 'Cerrar equipo',
+      ctaInspect: 'Desmontar ahora',
+      ctaAssemble: 'Montar equipo',
       ctaClean: 'Limpiar ahora',
       ctaDirty: 'Ver suciedad',
-      sliderLabel: 'Despiece 3D',
-      orbitHint: 'Arrastra para girar 360° · Pellizca o usa rueda para zoom · Toca una pieza',
+      sliderLabel: 'Despiece 2.5D',
+      orbitHint: 'Mueve el cursor o desliza para inclinar · Arrastra cada pieza',
+      clickToOpenHint: 'Haz clic para desmontar',
       statusDirty: 'Estado: Sin limpiar (12+ meses)',
       statusClean: 'Estado: Desinfectado con AirePuro',
       partsPrompt: 'Toca cualquier pieza en el modelo 3D para diagnosticar su problema:',
@@ -452,7 +454,7 @@ export const TRANSLATIONS: Record<
       step3Title: '3. Resumen y ahorro estimado',
       estimatedTotal: 'Precio total estimado',
       perUnit: '/ unidad',
-      discountApplied: 'Descuento por volumen aplicado',
+      discountApplied: 'Descuento del 15% por 2+ equipos aplicado',
       savingsTitle: 'Ahorro en tu factura de luz',
       savingsDesc:
         'Un evaporador y turbina limpios recuperan hasta un 30% de eficiencia energética.',
@@ -546,12 +548,13 @@ export const TRANSLATIONS: Record<
       titleAccent: 'your air conditioner?',
       subtitle:
         'Explore a split AC in full 360° 3D. Rotate, explode all 5 internal parts, and see where black mold and bacteria hide.',
-      ctaInspect: 'Explode 3D View',
+      ctaInspect: 'Explode View',
       ctaAssemble: 'Assemble Unit',
       ctaClean: 'Clean Now',
       ctaDirty: 'Show Dirt',
-      sliderLabel: '3D Explode',
-      orbitHint: 'Drag to rotate 360° · Pinch or scroll to zoom · Tap any part',
+      sliderLabel: '2.5D Explode',
+      orbitHint: 'Move cursor or swipe to tilt · Drag any part to inspect',
+      clickToOpenHint: 'Click to inspect inside',
       statusDirty: 'Status: Uncleaned (12+ months)',
       statusClean: 'Status: Sanitized by AirePuro',
       partsPrompt: 'Tap any 3D component to inspect its contamination & impact:',
@@ -577,7 +580,7 @@ export const TRANSLATIONS: Record<
       step3Title: '3. Summary & estimated savings',
       estimatedTotal: 'Estimated total price',
       perUnit: '/ unit',
-      discountApplied: 'Multi-unit discount applied',
+      discountApplied: '15% multi-unit discount applied (2+ units)',
       savingsTitle: 'Electricity bill savings',
       savingsDesc:
         'A clean evaporator and turbine restore up to 30% of cooling efficiency.',
@@ -671,12 +674,13 @@ export const TRANSLATIONS: Record<
       titleAccent: 'свой кондиционер?',
       subtitle:
         'Изучите сплит-систему в 360° 3D. Вращайте модель, разберите её на 5 слоёв и посмотрите, где прячутся чёрная плесень и бактерии.',
-      ctaInspect: 'Разобрать 3D',
+      ctaInspect: 'Разобрать',
       ctaAssemble: 'Собрать блок',
       ctaClean: 'Очистить сейчас',
       ctaDirty: 'Показать грязь',
-      sliderLabel: 'Разборка 3D',
-      orbitHint: 'Вращайте на 360° · Зум колесом или пальцами · Нажмите на деталь',
+      sliderLabel: 'Разборка 2.5D',
+      orbitHint: 'Двигайте курсор или палец для наклона · Тяните детали с физикой',
+      clickToOpenHint: 'Нажми, чтобы заглянуть внутрь',
       statusDirty: 'Состояние: Без чистки (12+ мес.)',
       statusClean: 'Состояние: Очищено AirePuro',
       partsPrompt: 'Нажмите на любую 3D-деталь, чтобы узнать о проблеме:',
@@ -702,7 +706,7 @@ export const TRANSLATIONS: Record<
       step3Title: '3. Итоговый расчёт и выгода',
       estimatedTotal: 'Ориентировочная цена',
       perUnit: '/ блок',
-      discountApplied: 'Применена скидка за объём',
+      discountApplied: 'Применена скидка 15% при заказе от 2 блоков',
       savingsTitle: 'Экономия на счете за свет',
       savingsDesc:
         'Чистый испаритель и турбина возвращают до 30% холодопроизводительности.',

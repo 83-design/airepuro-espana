@@ -19,7 +19,7 @@ import {
   SymptomId,
   TRANSLATIONS,
 } from '../data/content';
-import { AC3DScene } from './AC3DScene';
+import { AC25DScene } from './AC25DScene';
 
 interface HeroSectionProps {
   lang: Language;
@@ -66,7 +66,7 @@ export function HeroSection({
   return (
     <section
       id="hero-3d"
-      className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/70 pt-8 pb-14 sm:pt-12 sm:pb-20"
+      className="relative overflow-hidden bg-white pt-8 pb-14 sm:pt-12 sm:pb-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Copy */}
@@ -162,7 +162,7 @@ export function HeroSection({
             <span>{t.orbitHint}</span>
           </div>
 
-          <AC3DScene
+          <AC25DScene
             explodeProgress={explodeProgress}
             isClean={isClean}
             selectedPart={selectedPart}

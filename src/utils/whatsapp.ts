@@ -3,12 +3,9 @@ import { Language, SYMPTOMS, SymptomId, UnitType } from '../data/content';
 export const WHATSAPP_PHONE = '34600000000';
 
 export function calculatePrice(units: number, type: UnitType) {
-  const splitRates = [59, 54, 49, 45];
-  const conductosRates = [129, 115, 105, 95];
-  const rates = type === 'split' ? splitRates : conductosRates;
-  const idx = Math.min(Math.max(units, 1), 4) - 1;
-  const unitPrice = rates[idx];
-  const baseUnitPrice = rates[0];
+  const baseUnitPrice = type === 'split' ? 59 : 129;
+  const hasDiscount = units >= 2;
+  const unitPrice = hasDiscount ? Math.round(baseUnitPrice * 0.85) : baseUnitPrice;
   const total = unitPrice * units;
   const savingsFromDiscount = (baseUnitPrice - unitPrice) * units;
 
@@ -16,6 +13,7 @@ export function calculatePrice(units: number, type: UnitType) {
     unitPrice,
     total,
     savingsFromDiscount,
+    hasDiscount,
   };
 }
 
